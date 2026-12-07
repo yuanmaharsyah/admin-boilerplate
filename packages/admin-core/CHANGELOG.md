@@ -4,6 +4,8 @@ All notable changes to `yuanmaharsyah/admin-core` are documented here. The forma
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-07
+
 ### Added
 - `useSessionSync(signedIn)` in `AdminLayout` and `AuthLayout`: every page tells the browser's other tabs whether it is signed in (`BroadcastChannel('admin-session')`); a signed-in tab that hears `signed-out` clears its Inertia history and reloads (login page), a guest tab that hears `signed-in` reloads (home). Pair it with `inertia.history.encrypt` and `Inertia::clearHistory()` on sign-out (the skeleton's `App\Http\Responses\LogoutResponse`, which also goes straight to the login page). Projects: copy that response and its binding in `FortifyServiceProvider`, and set `history.encrypt` in `config/inertia.php` (needs HTTPS or localhost).
 
